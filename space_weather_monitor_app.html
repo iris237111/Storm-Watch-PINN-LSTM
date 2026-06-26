@@ -1,0 +1,722 @@
+
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Inter:wght@300;400;500;600&display=swap');
+  
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  
+  .app {
+    background: #050d1a;
+    min-height: 100vh;
+    font-family: 'Inter', sans-serif;
+    color: #e2e8f0;
+    padding: 0;
+  }
+
+  .topbar {
+    background: #080f1f;
+    border-bottom: 1px solid #1a2744;
+    padding: 12px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .logo-icon {
+    width: 32px;
+    height: 32px;
+    background: linear-gradient(135deg, #1e40af, #3b82f6);
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .logo-text {
+    font-family: 'Space Mono', monospace;
+    font-size: 15px;
+    font-weight: 700;
+    color: #e2e8f0;
+    letter-spacing: 0.5px;
+  }
+
+  .logo-sub {
+    font-size: 11px;
+    color: #64748b;
+    font-family: 'Space Mono', monospace;
+    letter-spacing: 1px;
+  }
+
+  .topbar-right {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+
+  .live-badge {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    background: #0f2010;
+    border: 1px solid #166534;
+    border-radius: 20px;
+    padding: 4px 12px;
+    font-size: 11px;
+    color: #4ade80;
+    font-family: 'Space Mono', monospace;
+  }
+
+  .live-dot {
+    width: 7px;
+    height: 7px;
+    background: #4ade80;
+    border-radius: 50%;
+    animation: pulse 1.5s infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.3; }
+  }
+
+  .time-display {
+    font-family: 'Space Mono', monospace;
+    font-size: 12px;
+    color: #64748b;
+  }
+
+  .main {
+    padding: 20px 24px;
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 16px;
+  }
+
+  .alert-banner {
+    grid-column: 1 / -1;
+    background: #1c0a0a;
+    border: 1px solid #7f1d1d;
+    border-left: 4px solid #ef4444;
+    border-radius: 8px;
+    padding: 14px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .alert-left {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .alert-icon {
+    width: 36px;
+    height: 36px;
+    background: #450a0a;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+  }
+
+  .alert-title {
+    font-size: 14px;
+    font-weight: 600;
+    color: #fca5a5;
+    font-family: 'Space Mono', monospace;
+  }
+
+  .alert-sub {
+    font-size: 12px;
+    color: #f87171;
+    margin-top: 2px;
+  }
+
+  .alert-right {
+    display: flex;
+    gap: 8px;
+  }
+
+  .btn {
+    padding: 7px 16px;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 500;
+    cursor: pointer;
+    border: none;
+    font-family: 'Inter', sans-serif;
+  }
+
+  .btn-danger {
+    background: #ef4444;
+    color: white;
+  }
+
+  .btn-outline {
+    background: transparent;
+    border: 1px solid #374151;
+    color: #9ca3af;
+  }
+
+  .card {
+    background: #080f1f;
+    border: 1px solid #1a2744;
+    border-radius: 12px;
+    padding: 18px;
+  }
+
+  .card-title {
+    font-size: 11px;
+    color: #64748b;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    font-family: 'Space Mono', monospace;
+    margin-bottom: 14px;
+  }
+
+  .prediction-card {
+    grid-column: 1 / 2;
+    background: #080f1f;
+    border: 1px solid #1e3a5f;
+    border-radius: 12px;
+    padding: 18px;
+  }
+
+  .dst-value {
+    font-family: 'Space Mono', monospace;
+    font-size: 52px;
+    font-weight: 700;
+    color: #ef4444;
+    line-height: 1;
+    margin: 8px 0 4px;
+  }
+
+  .dst-unit {
+    font-size: 16px;
+    color: #64748b;
+    font-family: 'Space Mono', monospace;
+  }
+
+  .dst-label {
+    font-size: 12px;
+    color: #94a3b8;
+    margin-top: 6px;
+  }
+
+  .severity-bar {
+    margin-top: 16px;
+    height: 6px;
+    background: #1a2744;
+    border-radius: 3px;
+    overflow: hidden;
+  }
+
+  .severity-fill {
+    height: 100%;
+    width: 72%;
+    background: linear-gradient(90deg, #22c55e, #eab308, #ef4444);
+    border-radius: 3px;
+  }
+
+  .severity-labels {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 6px;
+    font-size: 10px;
+    color: #475569;
+    font-family: 'Space Mono', monospace;
+  }
+
+  .storm-level {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: #1c0a0a;
+    border: 1px solid #7f1d1d;
+    border-radius: 20px;
+    padding: 4px 12px;
+    font-size: 11px;
+    color: #fca5a5;
+    font-family: 'Space Mono', monospace;
+    margin-top: 12px;
+  }
+
+  .solar-wind-card {
+    grid-column: 2 / 3;
+  }
+
+  .param-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 8px 0;
+    border-bottom: 1px solid #0f1f35;
+  }
+
+  .param-row:last-child {
+    border-bottom: none;
+  }
+
+  .param-name {
+    font-size: 12px;
+    color: #64748b;
+    font-family: 'Space Mono', monospace;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .param-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+  }
+
+  .param-val {
+    font-family: 'Space Mono', monospace;
+    font-size: 14px;
+    font-weight: 700;
+    color: #e2e8f0;
+  }
+
+  .param-trend {
+    font-size: 10px;
+    margin-left: 4px;
+  }
+
+  .trend-up { color: #ef4444; }
+  .trend-down { color: #ef4444; }
+  .trend-stable { color: #64748b; }
+
+  .alerts-card {
+    grid-column: 3 / 4;
+  }
+
+  .alert-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 10px 0;
+    border-bottom: 1px solid #0f1f35;
+  }
+
+  .alert-item:last-child { border-bottom: none; }
+
+  .alert-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    margin-top: 4px;
+    flex-shrink: 0;
+  }
+
+  .alert-item-text {
+    font-size: 12px;
+    color: #94a3b8;
+    line-height: 1.5;
+  }
+
+  .alert-item-title {
+    font-weight: 500;
+    color: #e2e8f0;
+    font-size: 12px;
+    margin-bottom: 2px;
+  }
+
+  .alert-time {
+    font-size: 10px;
+    color: #475569;
+    font-family: 'Space Mono', monospace;
+  }
+
+  .chart-card {
+    grid-column: 1 / 3;
+  }
+
+  .chart-area {
+    height: 130px;
+    position: relative;
+    margin-top: 8px;
+  }
+
+  .chart-svg {
+    width: 100%;
+    height: 100%;
+  }
+
+  .infra-card {
+    grid-column: 3 / 4;
+  }
+
+  .infra-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 9px 0;
+    border-bottom: 1px solid #0f1f35;
+  }
+
+  .infra-item:last-child { border-bottom: none; }
+
+  .infra-left {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .infra-icon {
+    width: 28px;
+    height: 28px;
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+  }
+
+  .infra-name {
+    font-size: 12px;
+    color: #e2e8f0;
+    font-weight: 500;
+  }
+
+  .infra-sub {
+    font-size: 10px;
+    color: #475569;
+    margin-top: 1px;
+  }
+
+  .status-badge {
+    font-size: 10px;
+    padding: 3px 10px;
+    border-radius: 20px;
+    font-family: 'Space Mono', monospace;
+    font-weight: 700;
+  }
+
+  .status-alert {
+    background: #1c0a0a;
+    color: #f87171;
+    border: 1px solid #7f1d1d;
+  }
+
+  .status-warn {
+    background: #1c1200;
+    color: #fbbf24;
+    border: 1px solid #78350f;
+  }
+
+  .status-ok {
+    background: #0f2010;
+    color: #4ade80;
+    border: 1px solid #166534;
+  }
+
+  .model-badge {
+    grid-column: 1 / -1;
+    background: #080f1f;
+    border: 1px solid #1a2744;
+    border-radius: 8px;
+    padding: 10px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .model-info {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .model-label {
+    font-size: 11px;
+    color: #475569;
+    font-family: 'Space Mono', monospace;
+  }
+
+  .model-val {
+    font-size: 12px;
+    color: #93c5fd;
+    font-family: 'Space Mono', monospace;
+    font-weight: 700;
+  }
+
+  .separator {
+    width: 1px;
+    height: 24px;
+    background: #1a2744;
+  }
+</style>
+
+<div class="app">
+  <div class="topbar">
+    <div class="logo">
+      <div class="logo-icon">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2">
+          <circle cx="12" cy="12" r="5"/>
+          <line x1="12" y1="1" x2="12" y2="3"/>
+          <line x1="12" y1="21" x2="12" y2="23"/>
+          <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/>
+          <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
+          <line x1="1" y1="12" x2="3" y2="12"/>
+          <line x1="21" y1="12" x2="23" y2="12"/>
+          <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/>
+          <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
+        </svg>
+      </div>
+      <div>
+        <div class="logo-text">GeoStorm AI</div>
+        <div class="logo-sub">PINN-LSTM Space Weather Monitor</div>
+      </div>
+    </div>
+    <div class="topbar-right">
+      <div class="live-badge">
+        <div class="live-dot"></div>
+        LIVE — NASA OMNIWeb
+      </div>
+      <div class="time-display">2024-03-15 · 14:32 UTC</div>
+    </div>
+  </div>
+
+  <div class="main">
+
+    <div class="alert-banner">
+      <div class="alert-left">
+        <div class="alert-icon">⚠</div>
+        <div>
+          <div class="alert-title">GEOMAGNETIC STORM PREDICTED</div>
+          <div class="alert-sub">PINN-LSTM model forecasts Dst = -112 nT in 60 minutes · Confidence: 87%</div>
+        </div>
+      </div>
+      <div class="alert-right">
+        <button class="btn btn-danger">Send alerts now</button>
+        <button class="btn btn-outline">Dismiss</button>
+      </div>
+    </div>
+
+    <div class="prediction-card">
+      <div class="card-title">Dst prediction — T+1h</div>
+      <div class="dst-value">-112 <span class="dst-unit">nT</span></div>
+      <div class="dst-label">Current Dst: -48 nT · Trend: descending</div>
+      <div class="severity-bar"><div class="severity-fill"></div></div>
+      <div class="severity-labels">
+        <span>Quiet</span>
+        <span>Moderate</span>
+        <span>Intense</span>
+      </div>
+      <div class="storm-level">
+        <div class="live-dot" style="background:#ef4444"></div>
+        INTENSE STORM
+      </div>
+      <div style="margin-top:14px; padding-top:14px; border-top:1px solid #1a2744;">
+        <div style="font-size:11px; color:#475569; font-family:'Space Mono',monospace; margin-bottom:8px;">MODEL METRICS</div>
+        <div style="display:flex; gap:16px;">
+          <div>
+            <div style="font-size:10px; color:#475569;">RMSE</div>
+            <div style="font-family:'Space Mono',monospace; font-size:14px; color:#93c5fd; font-weight:700;">8.91 nT</div>
+          </div>
+          <div>
+            <div style="font-size:10px; color:#475569;">MAE</div>
+            <div style="font-family:'Space Mono',monospace; font-size:14px; color:#93c5fd; font-weight:700;">6.65 nT</div>
+          </div>
+          <div>
+            <div style="font-size:10px; color:#475569;">CORR</div>
+            <div style="font-family:'Space Mono',monospace; font-size:14px; color:#93c5fd; font-weight:700;">0.812</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card solar-wind-card">
+      <div class="card-title">Solar wind parameters — real time</div>
+      <div class="param-row">
+        <div class="param-name">
+          <div class="param-dot" style="background:#3b82f6"></div>
+          Bz GSM
+        </div>
+        <div>
+          <span class="param-val" style="color:#ef4444;">-18.4 nT</span>
+          <span class="param-trend trend-down">↓</span>
+        </div>
+      </div>
+      <div class="param-row">
+        <div class="param-name">
+          <div class="param-dot" style="background:#8b5cf6"></div>
+          Flow speed
+        </div>
+        <div>
+          <span class="param-val">742 km/s</span>
+          <span class="param-trend trend-up">↑</span>
+        </div>
+      </div>
+      <div class="param-row">
+        <div class="param-name">
+          <div class="param-dot" style="background:#06b6d4"></div>
+          Proton density
+        </div>
+        <div>
+          <span class="param-val">14.2 /cm³</span>
+          <span class="param-trend trend-up">↑</span>
+        </div>
+      </div>
+      <div class="param-row">
+        <div class="param-name">
+          <div class="param-dot" style="background:#10b981"></div>
+          Flow pressure
+        </div>
+        <div>
+          <span class="param-val">8.7 nPa</span>
+          <span class="param-trend trend-up">↑</span>
+        </div>
+      </div>
+      <div style="margin-top:14px; padding-top:14px; border-top:1px solid #1a2744;">
+        <div style="font-size:11px; color:#475569; font-family:'Space Mono',monospace; margin-bottom:6px;">BURTON EQ. RESIDUAL</div>
+        <div style="font-family:'Space Mono',monospace; font-size:13px; color:#fbbf24;">dDst/dt = -8.3 nT/h · Q(E) dominant</div>
+      </div>
+    </div>
+
+    <div class="card alerts-card">
+      <div class="card-title">Alert log</div>
+      <div class="alert-item">
+        <div class="alert-dot" style="background:#ef4444"></div>
+        <div>
+          <div class="alert-item-title">Storm alert sent — Satellite ops</div>
+          <div class="alert-item-text">Safe mode recommended for LEO satellites</div>
+          <div class="alert-time">14:28 UTC · 4 recipients</div>
+        </div>
+      </div>
+      <div class="alert-item">
+        <div class="alert-dot" style="background:#eab308"></div>
+        <div>
+          <div class="alert-item-title">Warning — Power grid operators</div>
+          <div class="alert-item-text">Transformer isolation advised in high-latitude zones</div>
+          <div class="alert-time">14:15 UTC · 12 recipients</div>
+        </div>
+      </div>
+      <div class="alert-item">
+        <div class="alert-dot" style="background:#3b82f6"></div>
+        <div>
+          <div class="alert-item-title">Notice — GPS agencies</div>
+          <div class="alert-item-text">Ionospheric correction activated</div>
+          <div class="alert-time">14:05 UTC · 7 recipients</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card chart-card">
+      <div class="card-title">Dst forecast — next 6 hours</div>
+      <div class="chart-area">
+        <svg class="chart-svg" viewBox="0 0 420 120" preserveAspectRatio="none">
+          <defs>
+            <linearGradient id="gReal" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#3b82f6" stop-opacity="0.3"/>
+              <stop offset="100%" stop-color="#3b82f6" stop-opacity="0"/>
+            </linearGradient>
+            <linearGradient id="gPred" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#ef4444" stop-opacity="0.3"/>
+              <stop offset="100%" stop-color="#ef4444" stop-opacity="0"/>
+            </linearGradient>
+          </defs>
+          <line x1="0" y1="30" x2="420" y2="30" stroke="#1a2744" stroke-width="0.5" stroke-dasharray="4,4"/>
+          <line x1="0" y1="60" x2="420" y2="60" stroke="#1a2744" stroke-width="0.5" stroke-dasharray="4,4"/>
+          <line x1="0" y1="90" x2="420" y2="90" stroke="#1a2744" stroke-width="0.5" stroke-dasharray="4,4"/>
+          <text x="2" y="28" font-size="8" fill="#475569" font-family="monospace">0</text>
+          <text x="2" y="58" font-size="8" fill="#475569" font-family="monospace">-50</text>
+          <text x="2" y="88" font-size="8" fill="#475569" font-family="monospace">-100</text>
+          <polyline points="20,55 70,58 120,62 170,68 200,70" stroke="#3b82f6" stroke-width="1.5" fill="none"/>
+          <polyline points="200,70 250,82 300,95 350,100 400,98" stroke="#3b82f6" stroke-width="1.5" fill="none" stroke-dasharray="5,3"/>
+          <polyline points="200,70 250,85 300,98 350,104 400,102" stroke="#ef4444" stroke-width="1.5" fill="none" stroke-dasharray="5,3"/>
+          <line x1="200" y1="10" x2="200" y2="110" stroke="#475569" stroke-width="0.8" stroke-dasharray="3,3"/>
+          <text x="195" y="10" font-size="8" fill="#64748b" font-family="monospace">now</text>
+          <text x="290" y="16" font-size="8" fill="#ef4444" font-family="monospace">PINN-LSTM</text>
+          <text x="290" y="26" font-size="8" fill="#3b82f6" font-family="monospace">Dst real</text>
+          <circle cx="200" cy="70" r="3" fill="#e2e8f0"/>
+          <line x1="90" y1="90" x2="420" y2="90" stroke="#7f1d1d" stroke-width="0.8" stroke-dasharray="2,2"/>
+          <text x="352" y="88" font-size="8" fill="#f87171" font-family="monospace">storm</text>
+        </svg>
+      </div>
+    </div>
+
+    <div class="card infra-card">
+      <div class="card-title">Infrastructure status</div>
+      <div class="infra-item">
+        <div class="infra-left">
+          <div class="infra-icon" style="background:#1c0a0a;">🛰</div>
+          <div>
+            <div class="infra-name">LEO Satellites</div>
+            <div class="infra-sub">Safe mode recommended</div>
+          </div>
+        </div>
+        <div class="status-badge status-alert">ALERT</div>
+      </div>
+      <div class="infra-item">
+        <div class="infra-left">
+          <div class="infra-icon" style="background:#1c1200;">⚡</div>
+          <div>
+            <div class="infra-name">Power grids</div>
+            <div class="infra-sub">High-latitude zones</div>
+          </div>
+        </div>
+        <div class="status-badge status-warn">WARN</div>
+      </div>
+      <div class="infra-item">
+        <div class="infra-left">
+          <div class="infra-icon" style="background:#0f2010;">📡</div>
+          <div>
+            <div class="infra-name">GPS systems</div>
+            <div class="infra-sub">Correction active</div>
+          </div>
+        </div>
+        <div class="status-badge status-warn">WARN</div>
+      </div>
+      <div class="infra-item">
+        <div class="infra-left">
+          <div class="infra-icon" style="background:#0f2010;">📻</div>
+          <div>
+            <div class="infra-name">Radio comms</div>
+            <div class="infra-sub">Frequencies nominal</div>
+          </div>
+        </div>
+        <div class="status-badge status-ok">OK</div>
+      </div>
+    </div>
+
+    <div class="model-badge">
+      <div class="model-info">
+        <div>
+          <div class="model-label">MODEL</div>
+          <div class="model-val">PINN-LSTM + Burton Eq.</div>
+        </div>
+        <div class="separator"></div>
+        <div>
+          <div class="model-label">TRAINED ON</div>
+          <div class="model-val">376 920h NASA OMNI</div>
+        </div>
+        <div class="separator"></div>
+        <div>
+          <div class="model-label">STORM IMPROVEMENT</div>
+          <div class="model-val">+20% vs baseline</div>
+        </div>
+        <div class="separator"></div>
+        <div>
+          <div class="model-label">FORECAST HORIZON</div>
+          <div class="model-val">T + 1 hour</div>
+        </div>
+        <div class="separator"></div>
+        <div>
+          <div class="model-label">DATA SOURCE</div>
+          <div class="model-val">NASA OMNIWeb · Real-time</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>

@@ -1,0 +1,134 @@
+.metrics-section {
+  padding: 80px 5%;
+  max-width: 1300px;
+  margin: 0 auto;
+}
+.metrics-loading {
+  min-height: 200px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 20px;
+  color: var(--text-muted);
+}
+.loading-orbit {
+  width: 40px; height: 40px;
+  border: 3px solid transparent;
+  border-top-color: var(--neon-blue);
+  border-radius: 50%;
+  animation: spin .8s linear infinite;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* ── Metric cards ─────────────────────────────────────────────── */
+.metric-cards-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+  margin-bottom: 32px;
+}
+@media (max-width: 800px) { .metric-cards-row { grid-template-columns: 1fr; } }
+
+.metric-card { padding: 24px; }
+.mc-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8px;
+}
+.mc-label {
+  font-family: 'Orbitron', sans-serif;
+  font-size: 1.1rem;
+  font-weight: 900;
+  color: var(--neon-blue);
+}
+.mc-badge {
+  font-family: 'Space Mono', monospace;
+  font-size: 0.72rem;
+  padding: 3px 9px;
+  border-radius: 20px;
+  background: rgba(255,255,255,0.06);
+  color: var(--text-muted);
+}
+.mc-badge.better {
+  background: rgba(0,255,136,0.12);
+  color: var(--aurora-green);
+  text-shadow: 0 0 6px var(--aurora-green);
+}
+.mc-desc { font-size: 0.75rem; color: var(--text-muted); margin-bottom: 16px; }
+
+.mc-values {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 14px;
+}
+.mc-model { display: flex; flex-direction: column; gap: 3px; flex: 1; }
+.mc-model-name { font-size: 0.68rem; color: var(--text-muted); font-family: 'Orbitron', sans-serif; letter-spacing: .08em; }
+.mc-model-val { font-family: 'Space Mono', monospace; font-size: 1.3rem; font-weight: 700; }
+.mc-model-val.baseline { color: #00d4ff; }
+.mc-model-val.pinn     { color: #7c4dff; text-shadow: 0 0 10px #7c4dff; }
+.mc-arrow { color: var(--text-muted); font-size: 1.2rem; }
+
+.mc-bar-track { position: relative; height: 6px; background: rgba(255,255,255,0.08); border-radius: 3px; overflow: hidden; }
+.mc-bar-fill { position: absolute; top: 0; left: 0; height: 100%; border-radius: 3px; transition: width 1s ease; }
+.baseline-bar { background: rgba(0,212,255,0.5); top: 0; }
+.pinn-bar     { background: #7c4dff; top: 0; opacity: .8; }
+
+/* ── Chart row ────────────────────────────────────────────────── */
+.chart-row {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr;
+  gap: 24px;
+  margin-bottom: 28px;
+}
+@media (max-width: 900px) { .chart-row { grid-template-columns: 1fr; } }
+
+.chart-card, .pinn-explainer { padding: 28px; }
+.chart-title {
+  font-family: 'Orbitron', sans-serif;
+  font-size: 0.78rem;
+  letter-spacing: 0.12em;
+  color: var(--neon-blue);
+  text-transform: uppercase;
+  margin-bottom: 20px;
+}
+
+/* ── Explainer ────────────────────────────────────────────────── */
+.explain-items { display: flex; flex-direction: column; gap: 18px; }
+.explain-item { display: flex; gap: 14px; align-items: flex-start; }
+.explain-icon { font-size: 1.4rem; flex-shrink: 0; }
+.explain-title { font-family: 'Rajdhani', sans-serif; font-size: 0.95rem; font-weight: 600; color: var(--text-primary); margin-bottom: 2px; }
+.explain-body  { font-size: 0.78rem; color: var(--text-muted); line-height: 1.5; }
+
+/* ── Strip ────────────────────────────────────────────────────── */
+.train-strip {
+  display: grid;
+  grid-template-columns: repeat(8, 1fr);
+  gap: 1px;
+  background: var(--glass-border);
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid var(--glass-border);
+}
+@media (max-width: 900px) { .train-strip { grid-template-columns: repeat(4, 1fr); } }
+@media (max-width: 500px) { .train-strip { grid-template-columns: repeat(2, 1fr); } }
+
+.strip-item {
+  background: var(--glass-bg);
+  padding: 16px 12px;
+  text-align: center;
+}
+.strip-val {
+  font-family: 'Space Mono', monospace;
+  font-size: 0.82rem;
+  color: var(--neon-blue);
+  text-shadow: 0 0 6px rgba(0,212,255,0.5);
+  margin-bottom: 4px;
+}
+.strip-label {
+  font-size: 0.65rem;
+  color: var(--text-muted);
+  letter-spacing: 0.05em;
+}

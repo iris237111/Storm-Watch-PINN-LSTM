@@ -1,0 +1,35 @@
+.solar-diagram {
+  padding: 20px 24px 16px;
+}
+
+.diagram-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 16px;
+}
+
+.diagram-note {
+  font-size: 11px;
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+}
+
+.diagram-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* Solar wind particle animation — translateX across the stream */
+@keyframes windFlow {
+  0%   { transform: translateX(0px);   opacity: 0.1; }
+  15%  { opacity: 0.75; }
+  85%  { opacity: 0.75; }
+  100% { transform: translateX(235px); opacity: 0.1; }
+}
+
+/* Respect reduced-motion preference */
+@media (prefers-reduced-motion: reduce) {
+  .diagram-svg circle { animation: none !important; }
+}

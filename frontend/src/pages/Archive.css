@@ -1,0 +1,65 @@
+.archive-page { max-width: 1200px; }
+
+.archive-stats {
+  display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; margin-bottom: 20px;
+}
+@media (max-width: 900px) { .archive-stats { grid-template-columns: repeat(2, 1fr); } }
+
+.astat { padding: 16px; }
+.astat-val { font-size: 20px; font-weight: 500; color: var(--accent); margin-bottom: 4px; }
+.astat-label { font-size: 11px; font-weight: 600; color: var(--text-primary); margin-bottom: 2px; }
+.astat-sub { font-size: 10px; color: var(--text-muted); }
+
+.dist-card { padding: 20px 20px 12px; margin-bottom: 20px; }
+.chart-tt {
+  background: var(--bg-raised); border: 1px solid var(--border-md);
+  border-radius: 6px; padding: 8px 12px;
+  display: flex; flex-direction: column; gap: 3px;
+}
+.tt-label { font-size: 10px; color: var(--text-muted); margin-bottom: 2px; }
+
+.table-card { padding: 20px; }
+.table-header {
+  display: flex; justify-content: space-between; align-items: center;
+  margin-bottom: 16px; flex-wrap: wrap; gap: 10px;
+}
+.table-header .section-title { margin-bottom: 0; }
+
+.filter-row { display: flex; gap: 6px; flex-wrap: wrap; }
+.filter-btn {
+  padding: 4px 12px; border-radius: 4px; font-size: 11px; font-weight: 500;
+  background: transparent; border: 1px solid var(--border-md);
+  color: var(--text-muted); transition: all .15s;
+}
+.filter-btn:hover { border-color: var(--accent); color: var(--text-primary); }
+.filter-btn.active {
+  background: var(--accent-dim); border-color: var(--border-hi); color: #93c5fd;
+}
+
+.table-scroll { overflow-x: auto; }
+.storm-table {
+  width: 100%; border-collapse: collapse; font-size: 13px; min-width: 700px;
+}
+.storm-table th {
+  text-align: left; padding: 0 14px 10px 0;
+  font-size: 10px; font-weight: 600; letter-spacing: .08em;
+  text-transform: uppercase; color: var(--text-muted);
+  border-bottom: 1px solid var(--border-md);
+  white-space: nowrap;
+}
+.sortable { cursor: pointer; user-select: none; }
+.sortable:hover { color: var(--text-secondary); }
+.storm-table td {
+  padding: 11px 14px 11px 0;
+  border-bottom: 1px solid var(--border);
+  color: var(--text-secondary);
+  white-space: nowrap;
+}
+.storm-table tr:last-child td { border-bottom: none; }
+.storm-table tr:hover td { background: rgba(255,255,255,0.015); }
+.date-cell { color: var(--text-muted); }
+.event-name { color: var(--text-primary); font-weight: 500; }
+.bz-cell { }
+.table-note {
+  margin-top: 14px; font-size: 10px; color: var(--text-muted); font-style: italic;
+}

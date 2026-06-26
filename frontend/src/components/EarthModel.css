@@ -1,0 +1,145 @@
+.earth-scene {
+  position: relative;
+  width: 280px;
+  height: 280px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+/* ── Halo ─────────────────────────────────────────────────────── */
+.earth-halo {
+  position: absolute;
+  inset: -40px;
+  border-radius: 50%;
+  background: radial-gradient(circle, color-mix(in srgb, var(--aurora) 12%, transparent) 0%, transparent 70%);
+  animation: haloPulse 3s ease-in-out infinite;
+}
+@keyframes haloPulse {
+  0%,100% { transform: scale(1);   opacity: .7; }
+  50%      { transform: scale(1.1); opacity: 1;  }
+}
+
+/* ── Aurora rings ─────────────────────────────────────────────── */
+.aurora-ring {
+  position: absolute;
+  border-radius: 50%;
+  border: 1.5px solid var(--aurora);
+  opacity: 0;
+  animation: ringExpand 4s ease-out infinite;
+}
+.aurora-ring-1 { width: 200px; height: 200px; animation-delay: 0s;   }
+.aurora-ring-2 { width: 200px; height: 200px; animation-delay: 2s;   }
+
+@keyframes ringExpand {
+  0%   { width: 200px; height: 200px; opacity: .5; }
+  100% { width: 340px; height: 340px; opacity: 0;  }
+}
+
+/* ── Globe ────────────────────────────────────────────────────── */
+.earth-globe {
+  position: relative;
+  width: 200px;
+  height: 200px;
+  border-radius: 50%;
+  overflow: hidden;
+  box-shadow:
+    inset -30px -20px 60px rgba(0,0,0,0.7),
+    0 0 50px rgba(0,150,255,0.25),
+    0 0 100px rgba(0,100,200,0.1);
+  z-index: 2;
+}
+
+.earth-surface {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background:
+    radial-gradient(ellipse 50px 35px at 58% 38%, rgba(34,139,34,0.75) 0%, transparent 100%),
+    radial-gradient(ellipse 60px 22px at 28% 55%, rgba(160,100,40,0.6) 0%, transparent 100%),
+    radial-gradient(ellipse 35px 45px at 72% 68%, rgba(20,120,20,0.5) 0%, transparent 100%),
+    radial-gradient(ellipse 45px 20px at 42% 25%, rgba(34,139,34,0.4) 0%, transparent 100%),
+    radial-gradient(ellipse 30px 30px at 15% 70%, rgba(0,80,180,0.7) 0%, transparent 100%),
+    radial-gradient(circle at 35% 35%, #4fc3f7 0%, #0277bd 30%, #01579b 60%, #003c6e 80%, #001f3d 100%);
+  animation: earthSpin 28s linear infinite;
+}
+
+@keyframes earthSpin {
+  from { background-position-x: 0%; }
+  to   { background-position-x: 200%; }
+}
+
+.earth-clouds {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background:
+    radial-gradient(ellipse 80px 18px at 30% 30%, rgba(255,255,255,0.25) 0%, transparent 100%),
+    radial-gradient(ellipse 60px 14px at 70% 60%, rgba(255,255,255,0.2) 0%, transparent 100%),
+    radial-gradient(ellipse 40px 10px at 50% 80%, rgba(255,255,255,0.15) 0%, transparent 100%);
+  animation: cloudDrift 45s linear infinite;
+}
+@keyframes cloudDrift {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+
+.earth-shine {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: radial-gradient(circle at 30% 25%, rgba(255,255,255,0.15) 0%, transparent 55%);
+}
+
+.storm-overlay {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: radial-gradient(circle, color-mix(in srgb, var(--aurora) 20%, transparent) 0%, transparent 70%);
+  animation: stormPulse 1.5s ease-in-out infinite;
+}
+@keyframes stormPulse {
+  0%,100% { opacity: .4; }
+  50%      { opacity: .9; }
+}
+
+/* ── Magnetic field SVG ───────────────────────────────────────── */
+.mag-field {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+  animation: magRotate 18s linear infinite;
+}
+@keyframes magRotate {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+
+/* ── Satellite ────────────────────────────────────────────────── */
+.satellite-orbit {
+  position: absolute;
+  width: 260px;
+  height: 260px;
+  border-radius: 50%;
+  border: 1px dashed rgba(0,212,255,0.15);
+  animation: orbitSpin 12s linear infinite;
+  z-index: 3;
+}
+.satellite-dot {
+  position: absolute;
+  top: -4px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #00d4ff;
+  box-shadow: 0 0 10px #00d4ff, 0 0 20px #00d4ff;
+}
+@keyframes orbitSpin {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}

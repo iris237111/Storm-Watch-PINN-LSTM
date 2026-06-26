@@ -1,0 +1,91 @@
+.navbar {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 18px 5%;
+  transition: background .3s, backdrop-filter .3s, box-shadow .3s;
+}
+.navbar.scrolled {
+  background: rgba(0, 8, 20, 0.85);
+  backdrop-filter: blur(20px);
+  box-shadow: 0 1px 0 rgba(0,212,255,0.1);
+}
+
+.nav-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  cursor: pointer;
+}
+.brand-icon { font-size: 1.6rem; }
+.brand-text { display: flex; flex-direction: column; }
+.brand-main {
+  font-family: 'Orbitron', sans-serif;
+  font-size: 0.85rem;
+  font-weight: 900;
+  color: var(--neon-blue);
+  text-shadow: 0 0 12px rgba(0,212,255,0.6);
+  letter-spacing: 0.1em;
+}
+.brand-sub {
+  font-family: 'Rajdhani', sans-serif;
+  font-size: 0.65rem;
+  color: var(--text-muted);
+  letter-spacing: 0.15em;
+}
+
+.nav-links { display: flex; gap: 4px; }
+.nav-link {
+  background: none;
+  border: none;
+  color: var(--text-muted);
+  font-family: 'Rajdhani', sans-serif;
+  font-size: 0.88rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  padding: 7px 16px;
+  border-radius: 20px;
+  cursor: pointer;
+  transition: color .2s, background .2s;
+  text-transform: uppercase;
+}
+.nav-link:hover { color: var(--text-primary); background: rgba(255,255,255,0.05); }
+.nav-link.active {
+  color: var(--neon-blue);
+  background: rgba(0,212,255,0.1);
+  text-shadow: 0 0 8px rgba(0,212,255,0.5);
+}
+
+.nav-status {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 14px;
+  border-radius: 20px;
+  border: 1px solid;
+  font-size: 0.72rem;
+  font-family: 'Space Mono', monospace;
+}
+.nav-status.online  { border-color: rgba(0,255,136,0.3);  color: var(--aurora-green); }
+.nav-status.offline { border-color: rgba(255,107,53,0.3); color: var(--solar-orange); }
+
+.status-dot {
+  width: 7px; height: 7px;
+  border-radius: 50%;
+  animation: blink 1.4s ease-in-out infinite;
+}
+.online  .status-dot { background: var(--aurora-green); box-shadow: 0 0 6px var(--aurora-green); }
+.offline .status-dot { background: var(--solar-orange); box-shadow: 0 0 6px var(--solar-orange); }
+
+@keyframes blink {
+  0%,100% { opacity: 1; }
+  50%      { opacity: .35; }
+}
+
+@media (max-width: 700px) {
+  .nav-links { display: none; }
+  .nav-brand .brand-sub { display: none; }
+}
